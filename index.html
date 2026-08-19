@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Game &amp; Watch PR-21 — Parachute</title>
+<meta name="description" content="A faithful browser recreation of Nintendo's 1981 Game &amp; Watch Wide Screen handheld, Parachute (model PR-21).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23cfd79a'/%3E%3Cpath fill='%2314181c' d='M3 15C3 8 9 4 16 4s13 4 13 11c-4-2-8-3-13-3S7 13 3 15z'/%3E%3Cpath fill='none' stroke='%2314181c' stroke-width='2' d='M4 14c2 4 5 6 8 7M28 14c-2 4-5 6-8 7'/%3E%3Ccircle cx='16' cy='23' r='3' fill='%2314181c'/%3E%3Cpath fill='none' stroke='%2314181c' stroke-width='2.5' stroke-linecap='round' d='M16 26v3M12 22l-3-2M20 22l3-2M13 29l-2 2M19 29l2 2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<main class="stage">
+
+  <div class="unit" id="unit">
+    <div class="unit__face">
+
+      <div class="brand">
+        <div class="brand__box"><span>GAME</span><span class="brand__amp">&amp;</span><span>WATCH</span></div>
+        <div class="brand__maker">Nintendo</div>
+      </div>
+
+      <div class="screen">
+        <div class="screen__label screen__label--top"><i></i><span>PARACHUTE</span><i></i></div>
+        <div class="bezel">
+          <div class="glass">
+            <svg class="lcd" id="lcd" role="img"
+                 aria-label="Game and Watch Parachute LCD screen"></svg>
+            <div class="glass__sheen" aria-hidden="true"></div>
+            <div class="touchzone touchzone--l" data-btn="left"></div>
+            <div class="touchzone touchzone--r" data-btn="right"></div>
+          </div>
+        </div>
+        <div class="screen__label screen__label--bottom"><i></i><span>WIDE SCREEN</span><i></i></div>
+      </div>
+
+      <div class="modes">
+        <div class="modes__col">
+          <button class="pill" data-btn="gameA" type="button">
+            <span class="pill__cap"></span><span class="pill__txt">GAME A</span>
+          </button>
+          <button class="pill" data-btn="gameB" type="button">
+            <span class="pill__cap"></span><span class="pill__txt">GAME B</span>
+          </button>
+          <button class="pill" data-btn="time" type="button">
+            <span class="pill__cap"></span><span class="pill__txt">TIME</span>
+          </button>
+        </div>
+        <div class="modes__pins">
+          <button class="pin" data-btn="alarm" type="button">
+            <span class="pin__hole"></span><span class="pin__txt">ALARM</span>
+          </button>
+          <button class="pin" data-btn="acl" type="button">
+            <span class="pin__hole"></span><span class="pin__txt">ACL</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pad pad--left">
+        <button class="pad__btn" data-btn="left" type="button" aria-label="Left"></button>
+        <div class="pad__lbl">&#9664;LEFT</div>
+      </div>
+      <div class="pad pad--right">
+        <button class="pad__btn" data-btn="right" type="button" aria-label="Right"></button>
+        <div class="pad__lbl">RIGHT&#9654;</div>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="panel">
+    <div class="panel__row">
+      <p class="readout" id="readout">Press <b>GAME A</b> or <b>GAME B</b> to play.</p>
+      <div class="panel__tools">
+        <button class="tool" id="sound" type="button" aria-pressed="true">Sound: on</button>
+        <button class="tool" id="ghost" type="button" aria-pressed="false">Ghost segments: off</button>
+      </div>
+    </div>
+    <dl class="keys">
+      <div><dt>&#8592; &#8594; / A D</dt><dd>row the boat left &amp; right</dd></div>
+      <div><dt>1 &nbsp;/&nbsp; 2</dt><dd>GAME A (easy) / GAME B (hard)</dd></div>
+      <div><dt>T</dt><dd>TIME — clock; press again to set (&#8592; hour, &#8594; minute)</dd></div>
+      <div><dt>L</dt><dd>ALARM — view &amp; set; press again to arm/disarm</dd></div>
+      <div><dt>R</dt><dd>ACL — hard reset</dd></div>
+      <div><dt>M</dt><dd>mute</dd></div>
+      <div><dt>Touch</dt><dd>tap the left or right half of the screen to row</dd></div>
+    </dl>
+    <p class="rules">
+      Catch every parachutist that jumps from the helicopter. One point each, up to 999.
+      A man who hits the water is taken by the shark and costs you a miss; three misses
+      end the game. Reaching <b>200</b> and <b>500</b> points wipes your misses clean.
+      In <b>Game B</b> jumpers snag on the right-hand palm and hang there before dropping on.
+    </p>
+  </section>
+
+</main>
+
+<script src="js/art.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
